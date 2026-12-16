@@ -1,0 +1,26 @@
+# Secretos y entorno local (NUNCA subir a GitHub)
+.env
+.env.local
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Datos locales generados en ejecución (memorias SQLite y bitácoras)
+datos/*.sqlite
+datos/*.sqlite-shm
+datos/*.sqlite-wal
+datos/*.csv
+datos/*.json
+!datos/.gitkeep
+
+# Editor / SO
+.vscode/
+.DS_Store
+Thumbs.db

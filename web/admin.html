@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MaintenAgent · Panel de Ingeniería (/admin)</title>
+    <link rel="stylesheet" type="text/css" href="/static/admin/admin.css" />
+  </head>
+  <body>
+    <header class="barra-animada">
+      <div class="color-block"></div>
+    </header>
+
+    <div class="wrap">
+      <div class="encabezado">
+        <div>
+          <h1>MaintenAgent <span class="purple">Admin</span></h1>
+          <div class="meta-bar" id="meta-bar">Cargando estado...</div>
+        </div>
+        <div class="auth-bar">
+          <input type="password" id="token" placeholder="ADMIN_TOKEN del .env" />
+          <button class="btn-primary" id="btn-conectar">Conectar</button>
+          <button class="btn-err" id="btn-kill">Kill-Switch</button>
+        </div>
+      </div>
+
+      <div id="aviso-auth" class="aviso-auth"></div>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Coincidencias Inciertas Pendientes (HITL · sincronizado con Slack)</h2>
+          <div id="lista-hitl">Sin aprobaciones pendientes.</div>
+        </section>
+
+        <section class="card">
+          <h2>Guardrails en Código (gobernanza.py)</h2>
+          <div id="lista-guardrails"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Reportes Recientes y Bitácora del Grafo</h2>
+        <div id="lista-reportes">Sin reportes en esta sesión.</div>
+      </section>
+
+      <section class="card">
+        <h2>Bitácora de Auditoría (datos/auditoria.csv · siempre enmascarada)</h2>
+        <table>
+          <thead>
+            <tr><th>Hora</th><th>Origen</th><th>Evento</th><th>Guardrail</th><th>Detalle</th></tr>
+          </thead>
+          <tbody id="tabla-auditoria"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Grafo Generado desde el Código (draw_mermaid)</h2>
+        <button class="btn-ghost" id="btn-mermaid">Cargar código Mermaid</button>
+        <pre id="mermaid-out" class="mermaid-out"></pre>
+      </section>
+    </div>
+
+    <script src="/static/admin/admin.js"></script>
+  </body>
+</html>

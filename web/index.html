@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MaintenAgent · Reporte de Incidencias</title>
+    <link rel="stylesheet" type="text/css" href="/static/index/styles.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="color-block"></div>
+    </header>
+
+    <main>
+      <div class="chatbot">
+        <div class="chat-header">
+          <div class="header-row">
+            <h1>MaintenAgent</h1>
+            <button type="button" class="btn-nuevo" id="btn-nuevo">Nuevo reporte</button>
+          </div>
+        </div>
+
+        <div class="header-sub-text">
+          <p>
+            Asistente de reporte de incidencias
+            <span class="purple">AI-Powered</span> · Incluye plataforma, sistema operativo y pasos de reproducción.
+          </p>
+        </div>
+
+        <!-- Seguimiento de tickets levantados en esta sesión -->
+        <div id="zona-seguimiento" class="zona-seguimiento"></div>
+
+        <!-- Chat messages container -->
+        <div class="chat-messages" id="messages-container"></div>
+
+        <!-- Message input form -->
+        <form class="chat-form" id="message-form">
+          <textarea
+            id="message-input"
+            placeholder="Describe el fallo (plataforma, sistema operativo y pasos para reproducirlo)..."
+          ></textarea>
+
+          <button type="submit" id="btn-enviar" title="Enviar mensaje">➤</button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Javascript -->
+    <script src="/static/index/app.js"></script>
+  </body>
+</html>
